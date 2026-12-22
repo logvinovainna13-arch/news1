@@ -1,15 +1,16 @@
+import 'package:injectable/injectable.dart';
 import 'package:news1/news/data/data_source/model/news_article_model.dart';
 import 'package:news1/news/data/data_source/remote/api/news_remote_data_source.dart';
-import '../../domain/repo/news_repo.dart';
+import 'package:news1/news/domain/repo/news_repo.dart';
 
-class NewsRepoImpl implements NewsRepo{
-
+@LazySingleton(as: NewsRepo)
+class NewsRepoImpl implements NewsRepo {
   const NewsRepoImpl({required this.dataSource});
 
   final NewsRemoteDataSource dataSource;
 
   @override
-  Future<List<NewsArticleModel>> getNewsArticles() async {
-    return await dataSource.getNewsArticles();
+  Future<List<NewsArticleModel>> getNewsArticles({String query = ''}) {
+    return dataSource.getNewsArticles(query: query);
   }
 }
