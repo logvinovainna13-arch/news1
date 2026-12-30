@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 import 'package:talker_flutter/talker_flutter.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'service_locator.config.dart';
 
@@ -15,6 +16,9 @@ void setupServiceLocator() => getIt.init();
 abstract class AppModule {
   @singleton
   Talker get talker => TalkerFlutter.init();
+
+  @singleton
+  FlutterSecureStorage get flutterSecureStorage=> FlutterSecureStorage();
 
   @singleton
   Dio dio(Talker talker) {
